@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/proxy/bybit/:path*",
+      "destination": "https://api.bybit.com/:path*"
+    },
+    {
+      "source": "/proxy/delta/:path*",
+      "destination": "https://api.india.delta.exchange/:path*"
+    }
+  ]
+}
