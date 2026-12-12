@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+@theme {
+  --color-signal: #05df72;
+  --color-loss: #fb2c36;
+  --color-panel: #0b0e12;
+  --color-panel2: #101419;
+  --color-line: #1b2129;
+  --font-sans:
+    "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace,
+    "SFMono-Regular", monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #06080a;
+  color: #e7e9ee;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: #05df72;
+  color: #04120b;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0b0c;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* ---------------- animations ---------------- */
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+.shimmer {
+  background-image: linear-gradient(
+    100deg,
+    #4b5563 0%,
+    #f9fafb 18%,
+    #05df72 34%,
+    #0b0f0e 52%,
+    #4b5563 70%,
+    #f9fafb 88%,
+    #4b5563 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 22s linear infinite;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+.anim-float {
+  animation: floaty 7s ease-in-out infinite;
+}
+.anim-float-slow {
+  animation: floaty 12s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(32px, -26px, 0) scale(1.08);
+  }
+}
+.anim-drift {
+  animation: drift 20s ease-in-out infinite;
+}
+.anim-drift-rev {
+  animation: drift 26s ease-in-out infinite reverse;
+}
+
+@keyframes gridpan {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 56px;
+  }
+}
+.grid-pan {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: gridpan 5s linear infinite;
+}
+
+@keyframes scanline {
+  0% {
+    top: -20%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.8;
+  }
+  88% {
+    opacity: 0.8;
+  }
+  100% {
+    top: 120%;
+    opacity: 0;
+  }
+}
+.anim-scan {
+  animation: scanline 9s linear infinite;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.anim-draw {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: draw 2.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-up {
+  opacity: 0;
+  animation: fadeup 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes pulsering {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+.anim-ring {
+  animation: pulsering 2.6s ease-out infinite;
+}
+
+@keyframes curtain {
+  to {
+    transform: translateY(-101%);
+  }
+}
+.curtain {
+  animation: curtain 1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.anim-marquee {
+  animation: marquee 42s linear infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+.anim-blink {
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+@keyframes glowpulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+.anim-glow {
+  animation: glowpulse 6s ease-in-out infinite;
+}
+
+/* price tick flash — uptick green, downtick red, phir fade out */
+@keyframes priceflash-up {
+  0% {
+    background-color: rgba(5, 223, 114, 0.22);
+    color: #05df72;
+  }
+  100% {
+    background-color: rgba(5, 223, 114, 0);
+    color: #e7e9ee;
+  }
+}
+.flash-up {
+  animation: priceflash-up 600ms ease-out;
+}
+
+@keyframes priceflash-down {
+  0% {
+    background-color: rgba(251, 44, 54, 0.22);
+    color: #fb2c36;
+  }
+  100% {
+    background-color: rgba(251, 44, 54, 0);
+    color: #e7e9ee;
+  }
+}
+.flash-down {
+  animation: priceflash-down 600ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer,
+  .anim-float,
+  .anim-float-slow,
+  .anim-drift,
+  .anim-drift-rev,
+  .grid-pan,
+  .anim-scan,
+  .anim-draw,
+  .anim-ring,
+  .curtain,
+  .anim-marquee,
+  .anim-blink,
+  .anim-glow,
+  .flash-up,
+  .flash-down {
+    animation: none !important;
+  }
+  .anim-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
